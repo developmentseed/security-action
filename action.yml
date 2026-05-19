@@ -140,7 +140,7 @@ runs:
       id: osv
       if: ${{ inputs.enable_osv != 'false' }}
       continue-on-error: true
-      uses: google/osv-scanner-action/osv-scanner-action@c51854704019a247608d928f370c98740469d4b5 # v2.3.5
+      uses: google/osv-scanner-action/osv-scanner-action@9a498708959aeaef5ef730655706c5a1df1edbc2 # v2.3.8
       with:
         scan-args: ${{ steps.osv-args.outputs.args }}
 
@@ -159,7 +159,7 @@ runs:
 
     - name: Upload osv-scanner SARIF to Code Scanning
       if: ${{ always() && inputs.enable_osv != 'false' && inputs.osv_upload_sarif == 'true' && steps.osv-sarif.outputs.upload == 'true' }}
-      uses: github/codeql-action/upload-sarif@95e58e9a2cdfd71adc6e0353d5c52f41a045d225 # v4.35.2
+      uses: github/codeql-action/upload-sarif@68bde559dea0fdcac2102bfdf6230c5f70eb485e # v4.35.4
       with:
         sarif_file: ${{ inputs.osv_results_file_name }}
         category: osv-scanner
@@ -195,7 +195,7 @@ runs:
 
     - name: Upload Scorecard SARIF to Code Scanning
       if: ${{ always() && inputs.enable_scorecard == 'true' }}
-      uses: github/codeql-action/upload-sarif@95e58e9a2cdfd71adc6e0353d5c52f41a045d225 # v4.35.2
+      uses: github/codeql-action/upload-sarif@68bde559dea0fdcac2102bfdf6230c5f70eb485e # v4.35.4
       with:
         sarif_file: scorecard.sarif
         category: scorecard
